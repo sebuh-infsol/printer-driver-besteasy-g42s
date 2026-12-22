@@ -1,0 +1,79 @@
+#!/usr/bin/python3 -I
+"""BESTEASY BE-G42S: CUPS raster v2 to TSPL BITMAP."""
+import ctypes as c
+import sys
+import os
+import re
+
+lib = c.CDLL('libcups.so.2')
+ptr, uint = c.c_void_p, c.c_uint
+lib.cupsRasterOpen.argtypes = [c.c_int,c.c_int]
+lib.cupsRasterOpen.restype = ptr
+lib.cupsRasterReadHeader2.argtypes = [ptr,ptr]
+lib.cupsRasterReadPixels.argtypes = [ptr,ptr,uint]
+lib.cupsRasterClose.argtypes = [ptr]
+lib.cupsRasterClose.restype = None
+
+
+def main():
+    _, job, user, title, copies, options, *files = sys.argv
+    settings = {'BEDensity':'8','BESensor':'Keep'}
+    if os.getenv('PPD'):
+        with open(os.environ['PPD'], encoding='latin1') as ppd:
+            for line in ppd:
+                match = re.match(r'^\*Default(BEDensity|BESensor):\s*(\w+)', line)
+                if match:
+                    settings[match[1]] = match[2]
+    settings.update(re.findall(r'(?:^|\s)(BEDensity|BESensor)=(\w+)',options))
+    density = int(settings['BEDensity'])
+    if not 0 <= density <= 15 or not 1 <= int(copies) <= 999:
+        raise ValueError('invalid darkness or copies')
+    sensor = {'Keep':'','Gap':'GAP 3 mm,0 mm\r\n','Continuous':'GAP 0 mm,0 mm\r\n'}[settings['BESensor']]
+    src = open(files[0],'rb') if files else sys.stdin.buffer
+    stream = lib.cupsRasterOpen(src.fileno(),0)
+    if not stream:
+        raise ValueError('invalid CUPS raster input')
+    header = (uint*512)()  # room for cups_page_header2_t (1796 bytes)
+    pages = 0
+    out = sys.stdout.buffer
+    try:
+        while lib.cupsRasterReadHeader2(stream,header):
+            h = header[64:106]  # integers after four 64-byte strings
+            w, height = h[29:31]
+            row = (w+7)//8
+            size = h[24],h[25]
+            if (size not in {(288,432),(288,216),(288,144),(216,144),(144,72)} or
+                h[5:7] != [203,203] or h[32:37] != [1,1,row,0,3] or
+                abs(w-size[0]*203/72)>1 or abs(height-size[1]*203/72)>1):
+                raise ValueError(f'unsupported raster: {size}, {w}x{height}, {h[32:37]}')
+            data = c.create_string_buffer(row*height)
+            if lib.cupsRasterReadPixels(stream,data,len(data)) != len(data):
+                raise ValueError('short raster page')
+            bits = bytearray(data.raw)
+            if w%8:
+                for i in range(row-1,len(bits),row):
+                    bits[i] &= (255 << (8-w%8)) & 255
+            # CUPS K: 1=ink. TSPL overwrite: 0=ink.
+            bitmap = bits.translate(bytes(reversed(range(256))))
+            pages += 1
+            count = max(h[21],int(copies))
+            if count > 999:
+                raise ValueError('too many copies')
+            print(f'PAGE: {pages} {count}',file=sys.stderr,flush=True)
+            out.write((f'SIZE {size[0]/72:g},{size[1]/72:g}\r\n{sensor}'
+                       f'DENSITY {density}\r\nDIRECTION 1,0\r\nREFERENCE 0,0\r\nCLS\r\n'
+                       f'BITMAP 0,0,{row},{height},0,').encode('ascii'))
+            out.write(bitmap)
+            out.write(f'\r\nPRINT 1,{count}\r\n'.encode('ascii'))
+            out.flush()
+        if not pages:
+            raise ValueError('empty raster')
+    finally:
+        lib.cupsRasterClose(stream)
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except Exception as exc:
+        sys.exit(f'ERROR: BE-G42S: {exc}')

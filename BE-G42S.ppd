@@ -1,0 +1,79 @@
+*PPD-Adobe: "4.3"
+*FormatVersion: "4.3"
+*FileVersion: "1.0"
+*LanguageVersion: English
+*LanguageEncoding: ISOLatin1
+*PCFileName: "BEG42S.PPD"
+*Manufacturer: "BESTEASY"
+*Product: "(BE-G42S)"
+*ModelName: "BESTEASY BE-G42S"
+*ShortNickName: "BESTEASY BE-G42S"
+*NickName: "BESTEASY BE-G42S - TSPL 203 dpi"
+*PSVersion: "(3010.000) 0"
+*ColorDevice: False
+*DefaultColorSpace: Gray
+*FileSystem: False
+*Throughput: "30"
+*LandscapeOrientation: Plus90
+*cupsVersion: 2.0
+*cupsManualCopies: True
+*cupsFilter: "application/vnd.cups-raster 0 rastertobeg42s"
+*DefaultFont: Courier
+*Font Courier: Standard "(001.007)" Standard ROM
+*OpenUI *PageSize: PickOne
+*OrderDependency: 10 AnySetup *PageSize
+*DefaultPageSize: 4x6.Fullbleed
+*PageSize 4x6.Fullbleed/4 x 6 in: "<</PageSize[288 432]>>setpagedevice"
+*PageSize 3x4Rotated.Fullbleed/4 x 3 in: "<</PageSize[288 216]>>setpagedevice"
+*PageSize 2x4Rotated.Fullbleed/4 x 2 in: "<</PageSize[288 144]>>setpagedevice"
+*PageSize 2x3Rotated.Fullbleed/3 x 2 in: "<</PageSize[216 144]>>setpagedevice"
+*PageSize 1x2Rotated.Fullbleed/2 x 1 in: "<</PageSize[144 72]>>setpagedevice"
+*CloseUI: *PageSize
+*OpenUI *PageRegion: PickOne
+*OrderDependency: 10 AnySetup *PageRegion
+*DefaultPageRegion: 4x6.Fullbleed
+*PageRegion 4x6.Fullbleed/4 x 6 in: "<</PageSize[288 432]>>setpagedevice"
+*PageRegion 3x4Rotated.Fullbleed/4 x 3 in: "<</PageSize[288 216]>>setpagedevice"
+*PageRegion 2x4Rotated.Fullbleed/4 x 2 in: "<</PageSize[288 144]>>setpagedevice"
+*PageRegion 2x3Rotated.Fullbleed/3 x 2 in: "<</PageSize[216 144]>>setpagedevice"
+*PageRegion 1x2Rotated.Fullbleed/2 x 1 in: "<</PageSize[144 72]>>setpagedevice"
+*CloseUI: *PageRegion
+*DefaultImageableArea: 4x6.Fullbleed
+*ImageableArea 4x6.Fullbleed/4 x 6 in: "0 0 288 432"
+*ImageableArea 3x4Rotated.Fullbleed/4 x 3 in: "0 0 288 216"
+*ImageableArea 2x4Rotated.Fullbleed/4 x 2 in: "0 0 288 144"
+*ImageableArea 2x3Rotated.Fullbleed/3 x 2 in: "0 0 216 144"
+*ImageableArea 1x2Rotated.Fullbleed/2 x 1 in: "0 0 144 72"
+*DefaultPaperDimension: 4x6.Fullbleed
+*PaperDimension 4x6.Fullbleed/4 x 6 in: "288 432"
+*PaperDimension 3x4Rotated.Fullbleed/4 x 3 in: "288 216"
+*PaperDimension 2x4Rotated.Fullbleed/4 x 2 in: "288 144"
+*PaperDimension 2x3Rotated.Fullbleed/3 x 2 in: "216 144"
+*PaperDimension 1x2Rotated.Fullbleed/2 x 1 in: "144 72"
+*OpenUI *Resolution/Resolution: PickOne
+*OrderDependency: 20 AnySetup *Resolution
+*DefaultResolution: 203dpi
+*Resolution 203dpi/203 dpi: "<</HWResolution[203 203]>>setpagedevice"
+*CloseUI: *Resolution
+*OpenUI *ColorModel/Color Mode: PickOne
+*OrderDependency: 20 AnySetup *ColorModel
+*DefaultColorModel: Black
+*ColorModel Black/Monochrome: "<</cupsColorSpace 3/cupsBitsPerColor 1/cupsColorOrder 0>>setpagedevice"
+*CloseUI: *ColorModel
+*OpenUI *BEDensity/Print darkness: PickOne
+*OrderDependency: 20 AnySetup *BEDensity
+*DefaultBEDensity: 8
+*BEDensity 8/8: ""
+*BEDensity 4/4: ""
+*BEDensity 6/6: ""
+*BEDensity 10/10: ""
+*BEDensity 12/12: ""
+*BEDensity 14/14: ""
+*CloseUI: *BEDensity
+*OpenUI *BESensor/Label sensing: PickOne
+*OrderDependency: 20 AnySetup *BESensor
+*DefaultBESensor: Keep
+*BESensor Keep/Use current printer setting: ""
+*BESensor Gap/Labels with 3 mm gap: ""
+*BESensor Continuous/Unbroken stock (no gaps): ""
+*CloseUI: *BESensor

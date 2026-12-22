@@ -1,0 +1,7 @@
+Package: printer-driver-besteasy-g42s
+Version: 1.0-1
+Architecture: all
+Maintainer: Local Printer Support <support@localhost.localdomain>
+Depends: cups (>= 2.2), cups-filters, ghostscript, python3, libcups2t64 | libcups2
+Description: BESTEASY BE-G42S thermal label printer driver
+ Monochrome 203 dpi CUPS raster to TSPL filter and PPD for 4x6 shipping labels.
